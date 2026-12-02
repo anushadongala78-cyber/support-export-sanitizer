@@ -14,6 +14,15 @@ def sanitize(value, fields):
     return value
 
 
+def unique_fields(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate JSON field")
+        result[key] = value
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('input', type=Path)
@@ -23,9 +32,9 @@ def main():
     if any(not name.strip() for name in fields):
         parser.error('field names must not be blank')
     try:
-        data = json.loads(args.input.read_text(encoding='utf-8-sig'))
+        data = json.loads(args.input.read_text(encoding='utf-8-sig'), object_pairs_hook=unique_fields)
         output = json.dumps(sanitize(data, fields), indent=2)
-    except (OSError, UnicodeError, json.JSONDecodeError, RecursionError):
+    except (OSError, ValueError, RecursionError):
         print('support-export-sanitizer: unable to read a valid JSON export', file=sys.stderr)
         return 2
     print(output)
