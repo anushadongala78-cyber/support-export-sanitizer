@@ -1,0 +1,11 @@
+{
+  "ticket": "DEMO-42",
+  "items": [
+    {
+      "status": "open",
+      "metadata": {
+        "category": "account"
+      }
+    }
+  ]
+}
