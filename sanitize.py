@@ -24,8 +24,8 @@ def main():
         parser.error('field names must not be blank')
     try:
         data = json.loads(args.input.read_text(encoding='utf-8-sig'))
-        output = json.dumps(sanitize(data, fields), indent=2)
-    except (OSError, UnicodeError, json.JSONDecodeError, RecursionError):
+        output = json.dumps(sanitize(data, fields), indent=2, allow_nan=False)
+    except (OSError, ValueError, RecursionError):
         print('support-export-sanitizer: unable to read a valid JSON export', file=sys.stderr)
         return 2
     print(output)
